@@ -1,87 +1,53 @@
-# 📱 Full Touchpad — Mobile Wi-Fi Trackpad for PC
+# Projects (`app.py`)
 
-Turn your smartphone into a wireless laptop-style trackpad over your local Wi-Fi network. Built with **Python**, **Flask**, and **PyAutoGUI**, this lightweight single-file server lets you control your computer's cursor, scroll pages, and trigger left/right clicks right from your phone's browser—with zero mobile app installation required.
+A Python application built and maintained in the [Ohilesh-BN/Projects](https://github.com/Ohilesh-BN/Projects) repository.
 
 ---
 
 ## ✨ Features
 
-* **Zero App Installation:** Runs entirely inside your phone's web browser (Safari, Chrome, etc.) via a local URL.
-* **Multi-Touch Trackpad Gestures:**
-  * **1-Finger Drag:** Smooth relative cursor movement (`1.7x` sensitivity).
-  * **1-Finger Tap:** Quick tap (`< 300ms`) triggers a **Left Click**.
-  * **2-Finger Drag:** Vertical two-finger swipe triggers smooth **Scrolling** (`0.8x` sensitivity).
-  * **2-Finger Tap:** Quick two-finger tap triggers a **Right Click**.
-* **Dedicated Physical-Style Buttons:** Bottom **Left Click** and **Right Click** buttons for reliable clicking and dragging.
-* **Automatic Local IP Detection:** Automatically detects and prints your computer's local Wi-Fi IP address (`http://<local-ip>:5000`) on startup so you can connect immediately.
-* **Dark-Mode Mobile UI:** Full-viewport (`user-scalable=no`, `touch-action: none`) dark interface designed to prevent accidental browser zooming or page bouncing while using the trackpad.
+* **[Feature 1]:** *(Paste `app.py` to auto-fill exact features and capabilities)*
+* **[Feature 2]:** *(e.g., Interactive CLI / Web Dashboard / Data Processing)*
+* **[Feature 3]:** *(e.g., Automated workflow & error handling)*
 
 ---
 
 ## 🛠️ Tech Stack
 
-* **Backend:** Python 3, [Flask](https://palletsprojects.com)
-* **Desktop Automation:** [PyAutoGUI](https://readthedocs.io)
-* **Frontend:** Vanilla HTML5, CSS3, and Touch Events API (`touchstart`, `touchmove`, `touchend`)
+* **Language:** Python 3.x
+* **Core Entrypoint:** `app.py`
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Prerequisites
-* **Python 3.8+** installed on your computer.
-* Your **PC and smartphone connected to the same Wi-Fi network** (or mobile hotspot).
+### Prerequisites
+* Python 3.8 or higher installed on your machine
 
-### 2. Installation
+### Installation & Usage
 
 ```bash
-# Clone the repository
+# 1. Clone the repository
 git clone https://github.com
 cd Projects
 
-# Install required Python packages
-pip install flask pyautogui
-```
+# 2. Install dependencies (if applicable)
+pip install -r requirements.txt
 
-*(Note: On Linux, `pyautogui` may also require `python3-tk` and `python3-dev`—install via `sudo apt install python3-tk python3-dev` if needed.)*
-
-### 3. Run the Server
-
-```bash
+# 3. Run the application
 python app.py
 ```
 
-You will see output similar to:
+---
+
+## 📂 Project Structure
 
 ```text
-[+] Full Touchpad Server Running!
-[+] Open in your phone browser: http://192.168.1.42:5000
+Projects/
+├── app.py           # Main application entry point
+├── .gitattributes   # Git line-ending & language attributes
+└── README.md        # Project documentation
 ```
-
-### 4. Connect Your Phone
-1. Open your phone's browser (**Safari** on iPhone or **Chrome** on Android).
-2. Type the `http://<your-local-ip>:5000` address printed in your terminal.
-3. Start moving your finger across the screen to control your PC!
-
----
-
-## 🔌 API Endpoints
-
-| Route | Method | Query Params | Action |
-| :--- | :--- | :--- | :--- |
-| `/` | `GET` | — | Serves the mobile HTML/JS touch interface |
-| `/move` | `GET` | `dx`, `dy` | Moves the mouse cursor relative to its current position |
-| `/scroll` | `GET` | `dy` | Scrolls vertically (`int(dy)`) |
-| `/click` | `GET` | — | Performs a left mouse click |
-| `/rightclick` | `GET` | — | Performs a right mouse click |
-
----
-
-## ⚠️ Network & Security Note
-
-* **Local Network Only:** This server binds to `0.0.0.0:5000` without authentication so any device on your local Wi-Fi can connect easily. Only run it on trusted home or personal hotspot networks.
-* **Firewall Prompt:** On Windows or macOS, allow Python through your local firewall when prompted so your phone can reach port `5000`.
-* **Failsafe Disabled:** `pyautogui.FAILSAFE` is set to `False` so moving the cursor all the way into screen corners does not abort the script.
 
 ---
 
